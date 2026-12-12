@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101513">
+  <title>Prompt Library</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="index.html" aria-label="Prompt Library home">
+        <span class="wordmark-mark" aria-hidden="true">&gt;_</span>
+        <span>prompt<span class="wordmark-accent">/</span>library</span>
+      </a>
+      <span class="storage-status"><span class="status-dot" aria-hidden="true"></span> SAVED LOCALLY</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR WORKING TOOLKIT</p>
+      <h1 id="page-title">Prompts, <span>at hand.</span></h1>
+      <p class="intro-copy">Keep the instructions you reach for, all in one place.</p>
+    </section>
+
+    <section class="workspace" aria-label="Prompt library workspace">
+      <form class="prompt-form" id="prompt-form">
+        <div class="section-heading">
+          <span class="section-index">01</span>
+          <h2>New prompt</h2>
+        </div>
+
+        <label for="prompt-title">Title</label>
+        <input
+          id="prompt-title"
+          name="title"
+          type="text"
+          placeholder="e.g. Explain a codebase"
+          maxlength="100"
+          required
+        >
+
+        <label for="prompt-model">Model name</label>
+        <input
+          id="prompt-model"
+          name="model"
+          type="text"
+          placeholder="e.g. GPT-4o"
+          maxlength="100"
+          required
+        >
+
+        <label for="prompt-content">Prompt content</label>
+        <textarea
+          id="prompt-content"
+          name="content"
+          placeholder="Write or paste your prompt here..."
+          rows="7"
+          required
+        ></textarea>
+
+        <button class="save-button" type="submit">
+          <span aria-hidden="true">+</span>
+          Save prompt
+        </button>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+      </form>
+
+      <section class="library" aria-labelledby="library-title">
+        <div class="library-heading">
+          <div class="section-heading">
+            <span class="section-index">02</span>
+            <h2 id="library-title">Your library</h2>
+          </div>
+          <div class="library-actions">
+            <button class="data-button" id="export-button" type="button">Export</button>
+            <button class="data-button" id="import-button" type="button">Import</button>
+            <input id="import-file" type="file" accept="application/json,.json" hidden>
+          </div>
+        </div>
+        <p class="data-message" id="data-message" role="status" aria-live="polite" hidden></p>
+        <div class="prompt-list" id="prompt-list" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <footer class="footer-note">A quiet place for good instructions.</footer>
+  </main>
+
+  <dialog class="import-dialog" id="import-dialog" aria-labelledby="import-dialog-title">
+    <form id="import-form">
+      <h2 id="import-dialog-title">Import prompts</h2>
+      <p class="import-summary" id="import-summary"></p>
+      <label for="import-mode">How should this file be applied?</label>
+      <select id="import-mode" name="mode">
+        <option value="merge">Merge with my library</option>
+        <option value="replace">Replace my library</option>
+      </select>
+      <div id="conflict-options">
+        <label for="conflict-mode">When prompt IDs match</label>
+        <select id="conflict-mode" name="conflicts">
+          <option value="keep">Keep my existing prompt</option>
+          <option value="replace">Use the imported prompt</option>
+        </select>
+      </div>
+      <div class="import-dialog-actions">
+        <button class="data-button" id="cancel-import" type="button">Cancel</button>
+        <button class="data-button data-button-primary" type="submit">Import prompts</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="note-dialog" id="note-dialog" aria-labelledby="note-dialog-title">
+    <div class="note-dialog-heading">
+      <h2 id="note-dialog-title">Note</h2>
+      <button class="note-button" id="close-note-dialog" type="button" aria-label="Close note">Close</button>
+    </div>
+    <p class="note-dialog-content" id="note-dialog-content"></p>
+  </dialog>
+
+  <dialog class="prompt-detail-dialog" id="prompt-detail-dialog" aria-labelledby="prompt-detail-title">
+    <div class="note-dialog-heading">
+      <h2 id="prompt-detail-title"></h2>
+      <button class="note-button" id="close-prompt-detail-dialog" type="button" aria-label="Close prompt details">Close</button>
+    </div>
+    <div class="prompt-detail-body" id="prompt-detail-body"></div>
+  </dialog>
+</body>
+</html>
